@@ -25,13 +25,17 @@ DROP TABLE IF EXISTS `missions`;
 CREATE TABLE `missions` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `robot_id` bigint NOT NULL,
+  `user_id` bigint NOT NULL,
   `area_name` varchar(255) DEFAULT NULL,
-  `status` varchar(20) DEFAULT 'IN_PROGRESS',
+  `status` varchar(20) DEFAULT NULL,
   `started_at` datetime DEFAULT CURRENT_TIMESTAMP,
   `ended_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `robot_id` (`robot_id`),
-  CONSTRAINT `missions_ibfk_1` FOREIGN KEY (`robot_id`) REFERENCES `robots` (`id`)
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `missions_ibfk_1` FOREIGN KEY (`robot_id`) REFERENCES `robots` (`id`),
+  CONSTRAINT `missions_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `missions_chk_1` CHECK ((`status` in (_utf8mb4'IN_PROGRESS',_utf8mb4'COMPLETED',_utf8mb4'ABORTED')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -53,4 +57,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-04-29 17:59:34
+-- Dump completed on 2026-05-03 13:33:02

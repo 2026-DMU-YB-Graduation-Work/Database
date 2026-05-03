@@ -26,8 +26,10 @@ CREATE TABLE `survivor_marks` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `mission_id` bigint NOT NULL,
   `survival_rate` double DEFAULT NULL,
-  `snapshot_url` varchar(512) DEFAULT NULL,
   `detected_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `posX` double DEFAULT NULL,
+  `posY` double DEFAULT NULL,
+  `heading` double DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `mission_id` (`mission_id`),
   CONSTRAINT `survivor_marks_ibfk_1` FOREIGN KEY (`mission_id`) REFERENCES `missions` (`id`)
@@ -52,4 +54,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-04-29 17:59:33
+-- Dump completed on 2026-05-03 13:33:01

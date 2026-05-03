@@ -27,16 +27,11 @@ CREATE TABLE `sensor_logs` (
   `mission_id` bigint NOT NULL,
   `gas_level` double DEFAULT NULL,
   `front_distance` int DEFAULT NULL,
-  `left_distance` int DEFAULT NULL,
-  `right_distance` int DEFAULT NULL,
-  `gyro_x` double DEFAULT NULL,
-  `gyro_y` double DEFAULT NULL,
-  `gyro_z` double DEFAULT NULL,
-  `accel_x` double DEFAULT NULL,
-  `accel_y` double DEFAULT NULL,
+  `heading` double DEFAULT NULL,
   `speed` double DEFAULT NULL,
-  `survival_rate` double DEFAULT NULL,
-  `timestamp` datetime DEFAULT CURRENT_TIMESTAMP,
+  `posX` double DEFAULT NULL,
+  `posY` double DEFAULT NULL,
+  `timestamp` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `mission_id` (`mission_id`),
   CONSTRAINT `sensor_logs_ibfk_1` FOREIGN KEY (`mission_id`) REFERENCES `missions` (`id`)
@@ -61,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-04-29 17:59:33
+-- Dump completed on 2026-05-03 13:33:02
