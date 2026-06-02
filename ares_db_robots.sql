@@ -25,13 +25,14 @@ DROP TABLE IF EXISTS `robots`;
 CREATE TABLE `robots` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `robot_key` varchar(50) NOT NULL,
-  `status` varchar(20) DEFAULT 'OFFLINE',
+  `status` enum('ONLINE','OFFLINE','ERROR') DEFAULT NULL,
   `last_seen_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `usage_status` enum('AVAILABLE','IN_USE') DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `robot_key` (`robot_key`),
   CONSTRAINT `robots_chk_1` CHECK ((`status` in (_utf8mb4'ONLINE',_utf8mb4'OFFLINE',_utf8mb4'ERROR')))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,6 +41,7 @@ CREATE TABLE `robots` (
 
 LOCK TABLES `robots` WRITE;
 /*!40000 ALTER TABLE `robots` DISABLE KEYS */;
+INSERT INTO `robots` VALUES (1,'ARES-TEST','ONLINE',NULL,'2026-06-01 17:07:30',NULL),(2,'ARES-01','ONLINE',NULL,'2026-06-02 09:22:27',NULL),(3,'ARES-02','ONLINE',NULL,'2026-06-02 15:01:31','IN_USE');
 /*!40000 ALTER TABLE `robots` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -52,4 +54,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-03 13:33:02
+-- Dump completed on 2026-06-02 17:58:13

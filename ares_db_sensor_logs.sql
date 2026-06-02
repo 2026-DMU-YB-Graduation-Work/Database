@@ -31,9 +31,11 @@ CREATE TABLE `sensor_logs` (
   `speed` double DEFAULT NULL,
   `posX` double DEFAULT NULL,
   `posY` double DEFAULT NULL,
+  `temperature` double DEFAULT NULL,
+  `humidity` double DEFAULT NULL,
   `timestamp` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  KEY `mission_id` (`mission_id`),
+  KEY `idx_mission_time` (`mission_id`,`timestamp`),
   CONSTRAINT `sensor_logs_ibfk_1` FOREIGN KEY (`mission_id`) REFERENCES `missions` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -56,4 +58,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-03 13:33:02
+-- Dump completed on 2026-06-02 17:58:10

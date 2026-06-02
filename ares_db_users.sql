@@ -26,12 +26,15 @@ CREATE TABLE `users` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `role` varchar(10) DEFAULT 'OPERATOR',
+  `role` enum('ADMIN','OPERATOR') DEFAULT NULL,
+  `status` enum('PENDING','APPROVED','REJECTED') NOT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `approved_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`),
-  CONSTRAINT `users_chk_1` CHECK ((`role` in (_utf8mb4'ADMIN',_utf8mb4'OPERATOR')))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  CONSTRAINT `users_chk_1` CHECK ((`role` in (_utf8mb4'ADMIN',_utf8mb4'OPERATOR'))),
+  CONSTRAINT `users_chk_2` CHECK ((`status` in (_utf8mb4'PENDING',_utf8mb4'APPROVED',_utf8mb4'REJECTED')))
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,6 +43,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES (1,'admin','$2a$10$W/wNMs94pD/tiXLtlqxJ1umH3q62Jk8bVbQQUUwfDaS4tf0/i9/lq','ADMIN','APPROVED','2026-06-01 17:08:07','2026-06-01 17:08:07'),(2,'operator','$2a$10$kWXZxPEmN0sjSL3ipiM5Ve2J70hCOp2Y3CaiYPVpTTR8AAs8J/x5K','OPERATOR','APPROVED','2026-06-01 17:10:23','2026-06-01 17:15:16'),(3,'operator2','$2a$10$dYjuBXCLI6cUkbUb4fXn2.O3LMS1nCCeLGHtTXVeFcIzhotNfkTOC','OPERATOR','APPROVED','2026-06-01 17:14:59','2026-06-01 17:15:56'),(4,'operator3','$2a$10$Nmy4n5or7cLBAydzE1n2bu.9uVAf/miM8FYaa0KscvI13TtSkgD/2','OPERATOR','APPROVED','2026-06-02 14:57:53','2026-06-02 14:58:36');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -52,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-05-03 13:33:02
+-- Dump completed on 2026-06-02 17:58:14
