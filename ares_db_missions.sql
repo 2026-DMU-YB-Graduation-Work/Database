@@ -36,7 +36,7 @@ CREATE TABLE `missions` (
   KEY `user_id` (`user_id`),
   CONSTRAINT `missions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `missions_chk_1` CHECK ((`status` in (_utf8mb4'IN_PROGRESS',_utf8mb4'COMPLETED',_utf8mb4'ABORTED')))
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -45,7 +45,7 @@ CREATE TABLE `missions` (
 
 LOCK TABLES `missions` WRITE;
 /*!40000 ALTER TABLE `missions` DISABLE KEYS */;
-INSERT INTO `missions` VALUES (1,1,'서울특별시','종로구','부암동','미션1','IN_PROGRESS','2026-06-01 17:11:01',NULL);
+INSERT INTO `missions` VALUES (1,1,'부산광역시','서구','서대신1동','dd','COMPLETED','2026-06-03 12:35:28','2026-06-03 12:51:54'),(2,1,'부산광역시','서구','동대신1동','ㅎㅎ','IN_PROGRESS','2026-06-03 12:38:31',NULL),(4,1,'인천광역시','동구','화평동','ㅎㅎ','IN_PROGRESS','2026-06-03 12:42:14',NULL);
 /*!40000 ALTER TABLE `missions` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -58,4 +58,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-02 17:58:12
+-- Dump completed on 2026-06-03 13:16:56
