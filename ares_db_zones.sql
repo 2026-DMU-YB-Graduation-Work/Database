@@ -28,14 +28,14 @@ CREATE TABLE `zones` (
   `zone_name` varchar(255) NOT NULL,
   `operator` varchar(100) DEFAULT NULL,
   `robot_id` varchar(50) DEFAULT NULL,
-  `status` enum('READY','RUNNING','COMPLETED','ABORTED') NOT NULL,
+  `status` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_zones_mission_id` (`mission_id`),
   KEY `fk_zones_robot_key` (`robot_id`),
   CONSTRAINT `fk_zones_mission_id` FOREIGN KEY (`mission_id`) REFERENCES `missions` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_zones_robot_key` FOREIGN KEY (`robot_id`) REFERENCES `robots` (`robot_key`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `zones_chk_1` CHECK ((`status` in (_utf8mb4'READY',_utf8mb4'RUNNING',_utf8mb4'COMPLETED',_utf8mb4'ABORTED')))
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -44,7 +44,6 @@ CREATE TABLE `zones` (
 
 LOCK TABLES `zones` WRITE;
 /*!40000 ALTER TABLE `zones` DISABLE KEYS */;
-INSERT INTO `zones` VALUES (1,1,'ㅁㅁ',NULL,NULL,'COMPLETED'),(2,1,'ㅠㅠ',NULL,NULL,'COMPLETED'),(3,1,'ㅋㅋ',NULL,NULL,'COMPLETED'),(4,4,'ㅋㅋ','operator','ARES-TEST','RUNNING'),(5,4,'ㅎㅎ',NULL,NULL,'COMPLETED');
 /*!40000 ALTER TABLE `zones` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -57,4 +56,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-03 13:16:54
+-- Dump completed on 2026-06-03 13:20:46

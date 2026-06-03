@@ -25,8 +25,8 @@ DROP TABLE IF EXISTS `robots`;
 CREATE TABLE `robots` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `robot_key` varchar(50) NOT NULL,
-  `status` enum('ONLINE','OFFLINE','ERROR') DEFAULT NULL,
-  `usage_status` enum('AVAILABLE','IN_USE') DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'OFFLINE',
+  `usage_status` varchar(20) DEFAULT NULL,
   `last_seen_at` datetime DEFAULT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -42,7 +42,7 @@ CREATE TABLE `robots` (
 
 LOCK TABLES `robots` WRITE;
 /*!40000 ALTER TABLE `robots` DISABLE KEYS */;
-INSERT INTO `robots` VALUES (1,'ARES-TEST','ONLINE','IN_USE',NULL,'2026-06-03 12:18:49');
+INSERT INTO `robots` VALUES (1,'ARES-TEST','ONLINE',NULL,NULL,'2026-06-03 13:20:24');
 /*!40000 ALTER TABLE `robots` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -55,4 +55,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-03 13:16:57
+-- Dump completed on 2026-06-03 13:20:50
